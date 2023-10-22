@@ -53,6 +53,7 @@ This table includes only tags that affect on the behavior of the Closure Compile
     + [`@noalias`](#noalias)
     + [`@nocompile`](#nocompile)
     + [`@nocollapse`](#nocollapse)
+    + [`@nocoverage`](#nocoverage)
     + [`@noinline`](#noinline)
     + [`@nosideeffects` `@modifies {this|arguments}`](#nosideeffects-modifies-thisarguments)
     + [`@throws {Type}`](#throws-type)
@@ -870,6 +871,24 @@ var foo = {};
 foo.bar = 42;
 
 window['foobar'] = foo.bar;
+```
+
+---
+
+### `@nocoverage`
+
+Coverage instrumentation can be suppressed on a per-file basis by annotating the file with `@nocoverage`. This can be useful for generated code that is sensitive to the instrumentation, e.g. because it's injected before coverage has been fully initialized.
+
+```javascript
+/**
+ * @fileoverview This file won't be instrumented for coverage data gathering.
+ * @nocoverage
+ */
+
+function someGeneratedCode() {
+  /* ... */
+}
+someGeneratedCode();
 ```
 
 ---
